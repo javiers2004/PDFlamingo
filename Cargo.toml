@@ -6,6 +6,8 @@ default-members = ["motor", "cli", "app"]
 [workspace.package]
 version = "1.0.0"
 edition = "2021"
+license = "MIT"
+repository = "https://github.com/javiers2004/PDFlamingo"
 
 [profile.dev.package."*"]
 opt-level = 2

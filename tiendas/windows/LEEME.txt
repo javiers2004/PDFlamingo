@@ -1,0 +1,18 @@
+﻿PDFlamingo {VERSION} para Windows
+
+1. Extrae la carpeta entera. No funciona si abres el programa desde dentro del zip.
+2. Abre pdflamingo.exe. No hay que instalar nada.
+
+Si Windows muestra «Windows protegió su PC», es porque el programa no está
+firmado. Pulsa «Más información» y «Ejecutar de todas formas» solo si lo has
+descargado de https://github.com/javiers2004/PDFlamingo
+
+Necesita WebView2. Windows 11 ya lo trae. En Windows 10, si no se abre:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+pdflamingo-cli.exe ofrece las mismas herramientas desde la terminal.
+
+Para quitarlo, borra la carpeta. Los ajustes están en
+%APPDATA%\local.pdflamingo.lector y %LOCALAPPDATA%\local.pdflamingo.lector
+
+Licencia MIT: LICENSE.txt. Componentes de terceros: licencias.txt y licencias-pdfium.

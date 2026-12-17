@@ -2,11 +2,12 @@
 
 <p align="center"><img src="app/icons/128x128@2x.png" alt="PDFlamingo logo: a flamingo whose body is a PDF document" width="112"></p>
 <h1 align="center">PDFlamingo: offline PDF editor and toolkit</h1>
-<p align="center">Over 40 tools to merge, split, compress, convert, edit and sign PDF files on your own device, without uploading them.</p>
+<p align="center">Over 40 tools to merge, split, compress, convert, edit and sign PDF files on your own device, without uploading them. Free and open source.</p>
+<p align="center"><a href="https://github.com/javiers2004/PDFlamingo/releases/latest"><b>Download for Windows</b></a></p>
 
 ![PDFlamingo PDF editor showing biology notes with highlighted text, a sticky note and a formula](tiendas/capturas/microsoft/2-apuntes.png)
 
-PDFlamingo is a **local alternative to iLovePDF, Smallpdf and other online PDF services**. It covers what those services usually offer, but your documents stay on your computer: no account, no ads and no AI services. It is also an editor designed for **taking notes on PDF files**. It is built with Rust and Tauri, and runs on Windows, Linux and Android.
+PDFlamingo is a **free, local alternative to iLovePDF, Smallpdf and other online PDF services**. It covers what those services usually offer, but your documents stay on your computer: no account, no ads and no AI services. It is also an editor designed for **taking notes on PDF files**. It is built with Rust and Tauri, and runs on Windows, Linux and Android.
 
 > The interface is currently available in Spanish only.
 
@@ -37,9 +38,17 @@ The note-taking editor adds text, sticky notes, comments, images, audio, links, 
 
 Some features depend on the system. Word, Excel and PowerPoint to PDF need Microsoft Office on Windows or LibreOffice, and are not available on Android. OCR is not available on Android either.
 
-## Build on Windows
+## Install on Windows
 
-There are no downloads yet, so you need to build it. Install [Rust](https://rustup.rs) with the `stable-x86_64-pc-windows-gnu` toolchain, and add MinGW-w64 to your PATH.
+1. Download the `.zip` from the [latest release](https://github.com/javiers2004/PDFlamingo/releases/latest).
+2. Extract the whole folder.
+3. Open `pdflamingo.exe`. No installation needed.
+
+The program is not signed, so Windows may show "Windows protected your PC". Choose **More info** and **Run anyway** only if you downloaded it from this page.
+
+### Build from source
+
+Install [Rust](https://rustup.rs) with the `stable-x86_64-pc-windows-gnu` toolchain, and add MinGW-w64 to your PATH.
 
 ```powershell
 git clone https://github.com/javiers2004/PDFlamingo.git
@@ -61,6 +70,8 @@ Only when you ask for it:
 
 Known limitations, keyboard shortcuts and more details are in the [Spanish README](README.md).
 
-## Third-party licenses
+## License
 
-Library licenses are in [app/ui/legal/licencias.txt](app/ui/legal/licencias.txt), and PDFium licenses in [recursos/licencias-pdfium](recursos/licencias-pdfium).
+PDFlamingo is released under the [MIT License](LICENSE).
+
+Third-party components keep their own licenses. Library licenses are in [app/ui/legal/licencias.txt](app/ui/legal/licencias.txt), and PDFium licenses in [recursos/licencias-pdfium](recursos/licencias-pdfium).

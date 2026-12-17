@@ -2,11 +2,12 @@
 
 <p align="center"><img src="app/icons/128x128@2x.png" alt="Logo de PDFlamingo: un flamenco con cuerpo de documento PDF" width="112"></p>
 <h1 align="center">PDFlamingo: editor de PDF sin conexión</h1>
-<p align="center">Más de 40 herramientas para unir, dividir, comprimir, convertir, editar y firmar PDF en tu propio equipo, sin subir tus archivos a internet.</p>
+<p align="center">Más de 40 herramientas para unir, dividir, comprimir, convertir, editar y firmar PDF en tu propio equipo, sin subir tus archivos a internet. Gratis y de código abierto.</p>
+<p align="center"><a href="https://github.com/javiers2004/PDFlamingo/releases/latest"><b>Descargar para Windows</b></a></p>
 
 ![Editor de PDF de PDFlamingo con unos apuntes de biología: texto subrayado, una nota adhesiva y una fórmula](tiendas/capturas/microsoft/2-apuntes.png)
 
-PDFlamingo es una **alternativa local a iLovePDF, Smallpdf y otros servicios web de PDF**. Hace lo mismo que suelen ofrecer ellos, pero los documentos no salen de tu ordenador: no hay que crear una cuenta, no tiene anuncios y no usa servicios de inteligencia artificial. También es un editor pensado para **tomar apuntes sobre PDF**. Está escrita en Rust con Tauri y funciona en Windows, Linux y Android.
+PDFlamingo es una **alternativa gratuita y local a iLovePDF, Smallpdf y otros servicios web de PDF**. Hace lo mismo que suelen ofrecer ellos, pero los documentos no salen de tu ordenador: no hay que crear una cuenta, no tiene anuncios y no usa servicios de inteligencia artificial. También es un editor pensado para **tomar apuntes sobre PDF**. Está escrita en Rust con Tauri y funciona en Windows, Linux y Android.
 
 [Herramientas](#herramientas-pdf-incluidas) · [Apuntes](#tomar-apuntes-en-pdf) · [Instalar](#instalar-en-windows) · [Preguntas frecuentes](#preguntas-frecuentes) · [Límites](#límites-conocidos)
 
@@ -57,7 +58,15 @@ No se han probado todavía un micrófono real, el DNIe ni otros certificados de 
 
 ## Instalar en Windows
 
-De momento hay que compilarla. Hacen falta [Rust](https://rustup.rs) con `stable-x86_64-pc-windows-gnu` y MinGW-w64 en el PATH.
+1. Descarga el `.zip` de la [última versión](https://github.com/javiers2004/PDFlamingo/releases/latest).
+2. Extrae la carpeta entera.
+3. Abre `pdflamingo.exe`. No hay que instalar nada.
+
+El programa no está firmado, así que Windows puede mostrar «Windows protegió su PC». Pulsa **Más información** y **Ejecutar de todas formas** solo si lo has descargado de esta página.
+
+### Compilarla
+
+Hacen falta [Rust](https://rustup.rs) con `stable-x86_64-pc-windows-gnu` y MinGW-w64 en el PATH.
 
 ```powershell
 git clone https://github.com/javiers2004/PDFlamingo.git
@@ -69,7 +78,7 @@ Copy-Item recursos\pdfium.dll target\release
 
 `pdfium.dll` y `WebView2Loader.dll` tienen que estar junto al ejecutable. El segundo lo deja ahí la propia compilación. Para usarla en otro sitio, copia juntos esos tres archivos en una carpeta.
 
-### Programas opcionales
+### Qué necesita
 
 | Para | Hace falta |
 |---|---|
@@ -87,6 +96,10 @@ En los demás sistemas cambian algunas funciones: están en la tabla del final d
 ### ¿Cómo puedo unir o editar PDF sin subirlos a internet?
 
 Con PDFlamingo todo se procesa en tu dispositivo. Arrastra los archivos a la ventana, elige la herramienta y guarda el resultado.
+
+### ¿Es gratis?
+
+Sí, y de código abierto. No hay versión de pago, anuncios ni límite de documentos al día.
 
 ### ¿Cuándo se conecta a internet?
 
@@ -153,8 +166,10 @@ Ejemplo de terminal:
 pdflamingo-cli comprimir C:\salida "{\"nivel\":\"extrema\"}" informe.pdf
 ```
 
-## Licencias de terceros
+## Licencia
 
-Las de las bibliotecas están en [app/ui/legal/licencias.txt](app/ui/legal/licencias.txt) y las de PDFium en [recursos/licencias-pdfium](recursos/licencias-pdfium).
+PDFlamingo se distribuye con la [licencia MIT](LICENSE): puedes usarla, modificarla y compartirla si conservas el aviso.
 
-La guía para publicarla en Microsoft Store, Google Play, App Store y Linux está en [tiendas/LEEME.md](tiendas/LEEME.md).
+Los componentes de terceros mantienen las suyas. Las de las bibliotecas están en [app/ui/legal/licencias.txt](app/ui/legal/licencias.txt) y las de PDFium en [recursos/licencias-pdfium](recursos/licencias-pdfium).
+
+Para crear el `.zip` de Windows, ejecuta `tiendas\windows\zip.ps1`. La guía para publicarla en Microsoft Store, Google Play, App Store y Linux está en [tiendas/LEEME.md](tiendas/LEEME.md).

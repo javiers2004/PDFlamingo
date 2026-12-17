@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>local.pdflamingo.lector</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>LicenseRef-proprietary</project_license>
+  <project_license>MIT</project_license>
   <name>PDFlamingo</name>
   <summary>Apuntes, firma y herramientas para PDF, sin conexión</summary>
   <developer id="local.pdflamingo"><name>Pendiente</name></developer>
