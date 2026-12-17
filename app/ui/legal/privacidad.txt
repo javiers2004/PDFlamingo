@@ -1,0 +1,47 @@
+Política de privacidad de PDFiera
+
+Última actualización: 17 de diciembre de 2026
+Responsable: (pendiente)
+Contacto: (pendiente)
+
+En resumen
+
+PDFiera trabaja con tus documentos dentro de tu dispositivo. No recogemos, guardamos ni vendemos datos personales. La aplicación no tiene cuentas, anuncios, estadísticas de uso ni informes de errores automáticos.
+
+Tus documentos
+
+Los archivos que abres se leen y se procesan en tu dispositivo. El resultado se guarda donde tú eliges o, en el teléfono, en la carpeta que indica la aplicación. Durante el trabajo se crean copias temporales en el propio dispositivo, que se borran al terminar o la próxima vez que abres la aplicación.
+
+Lo que se guarda en la aplicación
+
+Tus preferencias, los flujos de trabajo que crees y, si marcas «Recordar mi firma en este equipo», tu nombre, tu firma y tu sello. Se guardan solo en tu dispositivo. Puedes borrar la firma en Ajustes, y todo lo demás al desinstalar la aplicación o borrar sus datos. Las contraseñas de los PDF y de los certificados no se guardan.
+
+Micrófono, cámara y fotos
+
+El micrófono solo se usa cuando pulsas «Grabar» en el editor, y la grabación se guarda dentro de tu documento. La cámara y las fotos solo se usan cuando decides escanear o añadir una imagen. El sistema te pide permiso cuando hace falta, y puedes retirarlo cuando quieras en sus ajustes.
+
+Cuándo se conecta la aplicación
+
+La aplicación solo usa la red cuando tú pides algo que la necesita:
+
+- Sello de tiempo: si al firmar escribes la dirección de un servicio de sellado, se le envía un resumen criptográfico de la firma, no el documento. Ese servicio recibe también tu dirección IP y aplica su propia política de privacidad.
+- Comprobar firmas: en Windows, el sistema puede consultar a quien emitió un certificado para saber si sigue siendo válido.
+- Convertir una página web a PDF: se abre la dirección que escribas con el navegador instalado en tu equipo.
+- Escanear con el móvil desde el ordenador: las fotos viajan por tu red local, del móvil al ordenador, sin pasar por internet. La conexión se cierra sola.
+- Enlaces: al pulsar un enlace de un documento se abre en tu navegador o en la aplicación que corresponda.
+
+Compartir
+
+Un documento solo sale de tu dispositivo si tú lo compartes o lo guardas en una carpeta que se sincroniza, por ejemplo con OneDrive, Google Drive o iCloud. En ese caso se aplican las condiciones de ese servicio.
+
+Menores
+
+La aplicación no recoge datos de nadie, tampoco de menores.
+
+Tus derechos
+
+Como no tenemos datos tuyos, no hay nada que consultar, corregir o borrar en nuestro lado. Si tienes dudas, escríbenos a (pendiente).
+
+Cambios
+
+Si esta política cambia, publicaremos la versión nueva en la misma dirección y actualizaremos la fecha.

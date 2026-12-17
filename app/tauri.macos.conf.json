@@ -1,0 +1,27 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "pdf"
+        ],
+        "name": "Documento PDF",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "frameworks": [
+        "../recursos/pdfium/mac/libpdfium.dylib"
+      ],
+      "files": {
+        "Resources/PrivacyInfo.xcprivacy": "apple/PrivacyInfo.xcprivacy"
+      }
+    }
+  }
+}

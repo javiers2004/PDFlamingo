@@ -1,0 +1,55 @@
+[package]
+name = "motor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1"
+base64 = "0.23"
+chrono = "0.4"
+image = "0.25"
+lopdf = "0.48"
+math-core = "0.9.1"
+pdfium-render = "0.9.7"
+qrcode = { version = "0.15", default-features = false, features = ["image"] }
+rand = "0.10"
+regex = "1"
+rust_xlsxwriter = "0.106"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+similar = "3"
+subsetter = "0.2"
+tiny_http = "0.12"
+ttf-parser = "0.25"
+tungstenite = "0.29"
+ureq = { version = "3", default-features = false, features = ["json"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.101"
+features = [
+  "Media_Ocr", "Graphics_Imaging", "Storage_Streams", "Globalization", "Foundation_Collections",
+  "Win32_Security_Cryptography", "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Storage_Packaging_Appx",
+]
+
+# Firma digital donde no hay criptografía de Windows. En Windows solo se usa en las pruebas, para contrastar.
+[target.'cfg(not(windows))'.dependencies]
+libc = "0.2"
+p12-keystore = "0.4"
+p256 = { version = "0.14", features = ["ecdsa"] }
+p384 = { version = "0.14", features = ["ecdsa"] }
+rsa = { version = "0.10", features = ["sha1", "pkcs1v15", "hazmat"] }
+sha1 = "0.11"
+
+[target.'cfg(windows)'.dev-dependencies]
+p12-keystore = "0.4"
+p256 = { version = "0.14", features = ["ecdsa"] }
+p384 = { version = "0.14", features = ["ecdsa"] }
+rsa = { version = "0.10", features = ["sha1", "pkcs1v15", "hazmat"] }
+sha1 = "0.11"
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSRange", "NSString", "NSGeometry"] }
+objc2-vision = { version = "0.3", features = ["VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNObservation", "VNTypes", "objc2-core-foundation"] }

@@ -1,0 +1,5 @@
+{{PAQUETE}} ({{VERSION}}) stable; urgency=medium
+
+  * Primera versión.
+
+ -- {{EDITOR}} <{{CORREO}}>  {{FECHA_RFC}}

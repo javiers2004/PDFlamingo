@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>local.lectorpdf.lector</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>PDFiera</name>
+  <summary>Apuntes, firma y herramientas para PDF, sin conexión</summary>
+  <developer id="local.lectorpdf"><name>Pendiente</name></developer>
+  <description>
+    <p>Edita PDF, toma apuntes, firma y convierte documentos en tu propio ordenador. Los archivos no se suben a ningún servidor.</p>
+  </description>
+  <launchable type="desktop-id">PDFiera.desktop</launchable>
+  <categories><category>Office</category></categories>
+  <provides><binary>lectorpdf</binary></provides>
+  <content_rating type="oars-1.1" />
+  <releases><release version="1.0.0" date="2026-12-17" /></releases>
+</component>

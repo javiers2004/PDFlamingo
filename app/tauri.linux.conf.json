@@ -1,0 +1,36 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "linux": {
+      "deb": {
+        "section": "text",
+        "changelog": "linux/cambios",
+        "depends": [
+          "libc6 (>= 2.35)",
+          "gstreamer1.0-plugins-good",
+          "tesseract-ocr",
+          "tesseract-ocr-spa"
+        ],
+        "recommends": [
+          "libreoffice"
+        ],
+        "desktopTemplate": "linux/lectorpdf.desktop",
+        "files": {
+          "/usr/lib/lectorpdf/libpdfium.so": "linux/libpdfium.so",
+          "/usr/share/metainfo/lectorpdf.metainfo.xml": "linux/metainfo.xml",
+          "/usr/share/doc/pd-fiera/copyright": "ui/legal/licencias.txt"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/lib/lectorpdf/libpdfium.so": "linux/libpdfium.so"
+        }
+      }
+    },
+    "publisher": "Pendiente <pendiente@example.invalid>"
+  }
+}

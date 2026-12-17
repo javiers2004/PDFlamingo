@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>{{ID}}</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>{{LICENCIA}}</project_license>
+  <name>{{NOMBRE}}</name>
+  <summary>{{RESUMEN}}</summary>
+  <developer id="{{ID_EDITOR}}"><name>{{EDITOR}}</name></developer>
+  <description>
+    <p>{{PRESENTACION}}</p>
+  </description>
+  <launchable type="desktop-id">{{NOMBRE}}.desktop</launchable>
+  <categories><category>Office</category></categories>
+  <provides><binary>lectorpdf</binary></provides>
+  <content_rating type="oars-1.1" />
+  <releases><release version="{{VERSION}}" date="{{FECHA}}" /></releases>
+</component>

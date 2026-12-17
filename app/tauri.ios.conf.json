@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "active": true,
+    "iOS": {
+      "minimumSystemVersion": "17.0",
+      "frameworks": [
+        "../recursos/pdfium/ios/pdfium.xcframework"
+      ]
+    }
+  }
+}

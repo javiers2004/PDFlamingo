@@ -1,0 +1,16 @@
+# Paquetes construidos
+/tiendas/salida/
+# Claves: nunca deben compartirse
+keystore.properties
+*.jks
+*.p12
+*.pfx
+*.provisionprofile
+*.p8
+*.keystore
+# Compilación y programa listo para usar: se generan con cargo
+/target/
+/programa/
+/app/gen/schemas/
+# Ruta propia de cada equipo
+/.cargo/

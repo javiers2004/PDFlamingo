@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PDFiera
+Comment=Apuntes, firma y herramientas para PDF, sin conexión
+Exec=lectorpdf %F
+Icon=lectorpdf
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;
+Keywords=PDF;apuntes;firma;OCR;unir;dividir;
+StartupWMClass=lectorpdf

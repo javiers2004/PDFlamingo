@@ -1,0 +1,8 @@
+[package]
+name = "lectorpdf-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+motor = { path = "../motor" }
+serde_json = "1"

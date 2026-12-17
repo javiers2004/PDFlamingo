@@ -1,0 +1,30 @@
+# Datos de la aplicación en las tiendas. Rellena lo que está vacío y ejecuta:
+#   cargo run -p tiendas -- aplicar       (los lleva a cada proyecto)
+#   cargo run -p tiendas -- comprobar     (dice qué falta en cada tienda)
+
+# Nombre público. Microsoft, Apple y Snap no admiten dos aplicaciones con el mismo: reserva el tuyo antes de publicar.
+nombre = "PDFiera"
+# Identificador único, como un dominio al revés: "es.tudominio.lectorpdf". NO se puede cambiar después de publicar.
+identificador = "local.lectorpdf.lector"
+# Quién publica: tu nombre o el de tu empresa, tal como figure en tus cuentas de desarrollador.
+editor = ""
+# Correo de atención. Es público: aparece en la política de privacidad y en las fichas.
+correo = ""
+# Web de la aplicación (opcional, menos en Apple, que pide una dirección de soporte).
+web = ""
+# Dirección pública donde cuelgues tiendas/salida/web/privacidad.html. La piden Microsoft, Google y Apple.
+privacidad = ""
+# Fecha de la política de privacidad.
+fecha = "2026-12-17"
+
+[microsoft]
+# Partner Center → tu aplicación → Identidad del producto. Copia los tres valores tal cual.
+identidad = ""          # Package/Identity/Name
+publicador = ""         # Package/Identity/Publisher (empieza por CN=)
+nombre_publicador = ""  # Package/Properties/PublisherDisplayName
+
+[apple]
+equipo = ""             # Team ID, 10 caracteres
+
+[snap]
+nombre = "pdfiera"      # nombre registrado en snapcraft.io

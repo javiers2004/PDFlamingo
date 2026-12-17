@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "targets": ["app"],
+    "macOS": {
+      "entitlements": "apple/Entitlements.plist",
+      "files": { "embedded.provisionprofile": "apple/tienda.provisionprofile" }
+    }
+  }
+}

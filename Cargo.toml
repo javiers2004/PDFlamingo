@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["motor", "cli", "app", "tiendas"]
+default-members = ["motor", "cli", "app"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+strip = true

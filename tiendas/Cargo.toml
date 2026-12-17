@@ -1,0 +1,12 @@
+[package]
+name = "tiendas"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1"
+heck = "0.5"
+image = "0.25"
+resvg = "0.50"
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "1"

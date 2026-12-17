@@ -1,0 +1,19 @@
+[package]
+name = "lectorpdf"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "lectorpdf_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+motor = { path = "../motor" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+anyhow = "1"
+serde_json = "1"

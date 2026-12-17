@@ -1,0 +1,72 @@
+# Textos de las fichas. «aplicar» los deja en tiendas/salida/fichas y avisa si alguno pasa del límite de su tienda.
+# En los textos, {NOMBRE} se cambia por el nombre de la aplicación.
+
+# Una línea. Vale para el manifiesto de Windows, los paquetes de Linux y el escritorio. Máximo 79 (Snap).
+resumen = "Apuntes, firma y herramientas para PDF, sin conexión"
+presentacion = "Edita PDF, toma apuntes, firma y convierte documentos en tu propio ordenador. Los archivos no se suben a ningún servidor."
+
+comun = """
+{NOMBRE} reúne en una sola aplicación lo que necesitas para trabajar con PDF: tomar apuntes, editar, firmar, convertir y ordenar documentos. Todo se procesa en tu dispositivo. No hay cuentas, anuncios ni límites de tamaño o de número de archivos.
+
+APUNTES Y EDICIÓN
+• Texto, imágenes, dibujo a mano, formas, flechas, notas adhesivas y fórmulas matemáticas
+• Subrayar, tachar y marcar texto, con los apuntes reunidos al final en un resumen
+• Audio dentro del PDF: graba la clase o añade un archivo de sonido
+• Enlaces a páginas web y a otras páginas del documento, y archivos adjuntos
+• Cuadernos con hojas rayadas, cuadriculadas, Cornell o de pentagrama
+• Índice, margen para notas y varias páginas por hoja
+
+ORGANIZAR
+• Unir, dividir, extraer, eliminar, girar y reordenar páginas
+• Números de página, marca de agua y recorte
+
+CONVERTIR
+• De imágenes a PDF, y de PDF a Word, Excel, PowerPoint, imágenes, Markdown y texto
+• PDF/A para archivo a largo plazo
+
+FIRMA Y SEGURIDAD
+• Firma dibujada, escrita o con imagen, y firma digital con certificado
+• Comprobación de firmas existentes
+• Contraseña, desbloqueo con la contraseña correcta y censura que elimina de verdad el contenido
+
+OPTIMIZAR
+• Comprimir, reparar y comparar dos versiones de un documento
+• Flujos de trabajo: guarda varios pasos y repítelos con un clic
+"""
+
+[microsoft]
+corta = "Toma apuntes sobre PDF, firma, convierte y organiza documentos en tu equipo. Sin cuentas, sin anuncios y sin subir tus archivos a ningún sitio."
+# La política 10.2.4 pide avisar de las dependencias al principio de la descripción.
+antes = "Para convertir Word, Excel y PowerPoint a PDF hace falta tener instalado Microsoft Office o LibreOffice. Para convertir páginas web, Microsoft Edge o Google Chrome. El resto de herramientas funcionan sin instalar nada más."
+despues = "EN WINDOWS\n• Enlaces a archivos de tu equipo\n• Convierte Word, Excel y PowerPoint a PDF\n• Reconocimiento de texto (OCR) en los idiomas instalados en Windows\n• Escanea con un escáner o con la cámara del móvil a través de tu red wifi\n• Firma con los certificados instalados en Windows"
+funciones = [
+  "Apuntes con texto, imágenes, dibujo, fórmulas y audio",
+  "Enlaces a webs, páginas y archivos",
+  "Firma manuscrita y firma digital con certificado",
+  "Unir, dividir, girar y ordenar páginas",
+  "PDF a Word, Excel, PowerPoint e imágenes",
+  "Word, Excel y PowerPoint a PDF (con Office o LibreOffice)",
+  "Reconocimiento de texto (OCR)",
+  "Comprimir, reparar y comparar PDF",
+  "Proteger con contraseña y censurar",
+  "Sin conexión, sin cuentas y sin anuncios",
+]
+terminos = ["pdf", "editor pdf", "apuntes", "firmar pdf", "unir pdf", "pdf a word", "ocr"]
+fulltrust = "La aplicación es un programa de escritorio Win32 (Rust y WebView2). Necesita runFullTrust para leer y guardar los documentos en la carpeta que elige la persona, usar los certificados de Windows al firmar, llamar a Microsoft Office o LibreOffice si están instalados para convertir documentos, y usar el escáner mediante WIA. No instala servicios ni controladores, no pide permisos de administrador y no envía los documentos a ningún servidor."
+pruebas = "No hace falta cuenta. Abra cualquier PDF con «Editar PDF» para probar el editor. Las conversiones de Word, Excel y PowerPoint solo aparecen disponibles si Microsoft Office o LibreOffice están instalados. El micrófono solo se usa al pulsar «Grabar» dentro del editor."
+
+[google]
+titulo = "{NOMBRE}: apuntes y firma PDF"
+corta = "Apuntes, firma y herramientas para PDF. Sin cuentas y sin subir tus archivos."
+despues = "EN TU TELÉFONO\n• Escanea hojas con la cámara y conviértelas a PDF\n• Abre los PDF que te envían y comparte el resultado\n• Los archivos se guardan en Descargas\n\nEl reconocimiento de texto y la conversión desde Word, Excel o PowerPoint no están disponibles en la versión para Android."
+
+[apple]
+titulo = "{NOMBRE}: apuntes y firma"
+subtitulo = "Edita y firma sin conexión"
+promocion = "Toma apuntes sobre tus PDF con texto, dibujo, fórmulas y audio. Firma, convierte y organiza documentos sin que salgan de tu dispositivo."
+claves = "apuntes,firmar,editar,unir,dividir,escanear,ocr,anotar,subrayar,convertir,notas,documentos"
+despues = "RECONOCIMIENTO DE TEXTO\n• Convierte escaneos en PDF en los que se puede buscar"
+revision = "No hace falta cuenta. Todo el proceso ocurre en el dispositivo. El micrófono solo se usa al pulsar Grabar en el editor y la cámara al escanear. La conexión de red solo se usa para pedir un sello de tiempo a la dirección que escribe la persona al firmar, y en Mac también para recibir fotos del teléfono por la red local."
+
+[snap]
+despues = "EN LINUX\n• Reconocimiento de texto (OCR) con Tesseract\n• Enlaces a archivos de tu equipo\n• Escanea con la cámara del móvil a través de tu red wifi\n\nPara grabar audio hay que conceder el permiso una vez: snap connect {SNAP}:audio-record"

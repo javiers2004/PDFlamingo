@@ -1,0 +1,47 @@
+# Generado desde tiendas/plantillas/linux. Constrúyelo con tiendas/linux/snap.sh
+name: {{SNAP_NOMBRE}}
+title: {{NOMBRE}}
+version: "{{VERSION}}"
+summary: {{RESUMEN}}
+description: |
+{{DESCRIPCION_SNAP}}
+license: {{LICENCIA_SNAP}}
+{{CONTACTO_SNAP}}
+base: core24
+grade: stable
+confinement: strict
+compression: lzo
+icon: snap/gui/icon.png
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  {{SNAP_NOMBRE}}:
+    command: usr/bin/lectorpdf
+    desktop: usr/share/applications/{{NOMBRE}}.desktop
+    extensions: [gnome]
+    environment:
+      TESSDATA_PREFIX: $SNAP/usr/share/tesseract-ocr/5/tessdata
+      PATH: $SNAP/usr/bin:$PATH
+    plugs:
+      - home              # abrir y guardar documentos
+      - network           # sello de tiempo de las firmas
+      - network-bind      # recibir fotos del móvil por la red local
+      - audio-playback
+      - audio-record      # grabar audio en los apuntes; hay que concederlo a mano
+      - removable-media   # memorias USB; hay que concederlo a mano
+
+parts:
+  app:
+    plugin: dump
+    source: {{DEB}}
+    source-type: deb
+    stage-packages:
+      - tesseract-ocr
+      - tesseract-ocr-spa
+      - tesseract-ocr-eng
+    prime:
+      - -usr/share/doc
+      - -usr/share/man

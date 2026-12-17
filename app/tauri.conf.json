@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PDFiera",
+  "identifier": "local.lectorpdf.lector",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "PDFiera",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 900,
+        "minHeight": 600,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; media-src blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost; font-src 'self' fuente: http://fuente.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Pendiente",
+    "copyright": "© 2026 Pendiente",
+    "shortDescription": "Apuntes, firma y herramientas para PDF, sin conexión",
+    "longDescription": "Edita PDF, toma apuntes, firma y convierte documentos en tu propio ordenador. Los archivos no se suben a ningún servidor.",
+    "category": "Productivity",
+    "android": {
+      "minSdkVersion": 29
+    }
+  },
+  "version": "1.0.0"
+}
