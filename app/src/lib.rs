@@ -41,7 +41,7 @@ fn carpeta(app: &AppHandle, salida: Option<String>, archivos: &[PathBuf]) -> Pat
 /// En una caja de arena se puede leer un archivo sin tener permiso para escribir a su lado.
 #[cfg(desktop)]
 fn se_puede_escribir(p: &Path) -> bool {
-    let f = p.join(format!(".lectorpdf-{:016x}", rand_u64()));
+    let f = p.join(format!(".pdflamingo-{:016x}", rand_u64()));
     let ok = std::fs::File::create(&f).is_ok();
     let _ = std::fs::remove_file(&f);
     ok
@@ -491,7 +491,7 @@ pub fn iniciar() {
             leer_imagen, movil_iniciar, movil_recibidas, movil_parar, escanear, borrar_escaneos, abrir, ajustes_leer, ajustes_guardar, argumentos, importar_abrir, importar_trozo
         ])
         .build(tauri::generate_context!())
-        .expect("no se pudo iniciar LectorPDF")
+        .expect("no se pudo iniciar PDFlamingo")
         .run(|app, e| match e {
             tauri::RunEvent::Exit => {
                 app.state::<Provisional>().0.lock().unwrap().take();

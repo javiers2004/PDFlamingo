@@ -1,10 +1,10 @@
-//! Uso: lectorpdf-cli <herramienta> <carpeta_salida> <opciones_json | @archivo.json> [archivos...]
+//! Uso: pdflamingo-cli <herramienta> <carpeta_salida> <opciones_json | @archivo.json> [archivos...]
 use std::path::PathBuf;
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     if a.len() < 3 {
-        eprintln!("Uso: lectorpdf-cli <herramienta> <carpeta_salida> <opciones_json | @archivo.json> [archivos...]");
+        eprintln!("Uso: pdflamingo-cli <herramienta> <carpeta_salida> <opciones_json | @archivo.json> [archivos...]");
         std::process::exit(2);
     }
     let texto = match a[2].strip_prefix('@') {

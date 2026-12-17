@@ -266,7 +266,7 @@ export async function cargarEntorno() {
 
 /** En el móvil el sitio donde se guarda es fijo. */
 export const SITIO = () => android ? `Descargas/${NOMBRE}` : `Archivos, en la carpeta ${NOMBRE}`;
-/** Android: deja una copia en Descargas/LectorPDF, donde la ven las demás aplicaciones. */
+/** Android: deja una copia en Descargas/PDFlamingo, donde la ven las demás aplicaciones. */
 const publicos = new Map();
 export function publicar(ruta) {
   if (!android || !Puente) return;

@@ -33,7 +33,7 @@ fn biblioteca() -> Option<PathBuf> {
     }
     let mut c = Vec::new();
     if let Some(d) = std::env::current_exe().ok().as_deref().and_then(Path::parent) {
-        c.extend(["", "recursos", "Frameworks", "../Frameworks", "../lib/lectorpdf", "../lib/LectorPDF"].map(|s| d.join(s).join(PDFIUM)));
+        c.extend(["", "recursos", "Frameworks", "../Frameworks", "../lib/pdflamingo"].map(|s| d.join(s).join(PDFIUM)));
     }
     c.push(Path::new(env!("CARGO_MANIFEST_DIR")).join("../recursos").join(PDFIUM));
     c.into_iter().find(|p| p.exists())

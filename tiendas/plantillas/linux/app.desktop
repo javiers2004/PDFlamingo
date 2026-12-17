@@ -2,10 +2,10 @@
 Type=Application
 Name={{NOMBRE}}
 Comment={{RESUMEN}}
-Exec=lectorpdf %F
+Exec=pdflamingo %F
 Icon={{ICONO}}
 Terminal=false
 Categories=Office;Viewer;
 MimeType=application/pdf;
 Keywords=PDF;apuntes;firma;OCR;unir;dividir;
-StartupWMClass=lectorpdf
+StartupWMClass=pdflamingo

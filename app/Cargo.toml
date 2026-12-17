@@ -1,10 +1,10 @@
 [package]
-name = "lectorpdf"
+name = "pdflamingo"
 version.workspace = true
 edition.workspace = true
 
 [lib]
-name = "lectorpdf_lib"
+name = "pdflamingo_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

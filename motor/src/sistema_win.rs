@@ -126,7 +126,7 @@ try {
   Anotar 'WINWORD' $antes
   try {
     $a.Visible = $false; $a.DisplayAlerts = 0; $a.AutomationSecurity = 3
-    $d = $a.Documents.Open($env:LP_ENTRADA, $false, $true, $false, 'lectorpdf-sin-clave')
+    $d = $a.Documents.Open($env:LP_ENTRADA, $false, $true, $false, 'pdflamingo-sin-clave')
     try {
       if ($env:LP_MODO -eq 'pdf') { $d.ExportAsFixedFormat($env:LP_SALIDA, 17, $false, 0, 0, 1, 1, 0, $true, $true, 1) }
       else { $d.SaveAs2($env:LP_SALIDA, 16) }
@@ -143,7 +143,7 @@ $a = New-Object -ComObject Excel.Application
 Anotar 'EXCEL' $antes
 try {
   $a.Visible = $false; $a.DisplayAlerts = $false; $a.AutomationSecurity = 3; $a.AskToUpdateLinks = $false
-  $d = $a.Workbooks.Open($env:LP_ENTRADA, 0, $true, 5, 'lectorpdf-sin-clave')
+  $d = $a.Workbooks.Open($env:LP_ENTRADA, 0, $true, 5, 'pdflamingo-sin-clave')
   try { $d.ExportAsFixedFormat(0, $env:LP_SALIDA, 0, $true, $false) } finally { $d.Close($false) }
 } finally { $a.Quit(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($a) }
 "#;

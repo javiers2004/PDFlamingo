@@ -86,7 +86,7 @@ impl Datos {
             ("DESCRIPCION_SNAP", sangrar(&textos::descripcion(self, "snap"))),
             ("SNAP_NOMBRE", self.de("snap.nombre")),
             ("EQUIPO", self.o("apple.equipo", "EQUIPO0000")),
-            ("MS_IDENTIDAD", self.o("microsoft.identidad", "Provisional.LectorPDF")),
+            ("MS_IDENTIDAD", self.o("microsoft.identidad", "Provisional.PDFlamingo")),
             ("MS_PUBLICADOR", self.o("microsoft.publicador", "CN=Provisional")),
             ("MS_NOMBRE_PUBLICADOR", self.o("microsoft.nombre_publicador", "Provisional")),
         ];
@@ -116,6 +116,9 @@ fn archivos(d: &Path, f: &mut dyn FnMut(&Path) -> Result<()>) -> Result<()> {
     Ok(())
 }
 
+/// Nombre del ejecutable y del paquete de Linux.
+const PROGRAMA: &str = "pdflamingo";
+
 fn configurar(d: &Datos) -> Result<()> {
     let app = raiz().join("app");
     let p = app.join("tauri.conf.json");
@@ -143,16 +146,14 @@ fn configurar(d: &Datos) -> Result<()> {
     let (a, z) = (h.find("<title>").context("index.html sin título")? + 7, h.find("</title>").context("index.html sin título")?);
     escribir(&i, format!("{}{}{}", &h[..a], nombre.replace('&', "&amp;").replace('<', "&lt;"), &h[z..]))?;
 
-    if !nombre.chars().all(|c| c.is_ascii_alphanumeric() || " -".contains(c)) {
-        println!("AVISO  linux: el nombre del paquete .deb sale del nombre de la aplicación y solo admite letras sin tilde, números y guiones.");
-    }
-    // Tauri saca el nombre del paquete .deb del nombre de la aplicación.
+    // Tauri saca el nombre del paquete .deb del de la aplicación y partiría «PDFlamingo» en «pd-flamingo».
     let p = app.join("tauri.linux.conf.json");
     let mut c: Value = serde_json::from_str(&fs::read_to_string(&p)?)?;
+    c["productName"] = json!(PROGRAMA);
     c["bundle"]["publisher"] = json!(format!("{} <{}>", d.o("editor", "Pendiente"), d.o("correo", "pendiente@example.invalid")));
     let f = c["bundle"]["linux"]["deb"]["files"].as_object_mut().context("tauri.linux.conf.json")?;
     f.retain(|k, _| !k.starts_with("/usr/share/doc/"));
-    f.insert(format!("/usr/share/doc/{}/copyright", heck::ToKebabCase::to_kebab_case(nombre.as_str())), json!("ui/legal/licencias.txt"));
+    f.insert(format!("/usr/share/doc/{}/copyright", PROGRAMA), json!("ui/legal/licencias.txt"));
     escribir(&p, serde_json::to_string_pretty(&c)? + "\n")?;
 
     // Android: el proyecto se genera con «cargo tauri android init» y encima van las plantillas.
@@ -188,9 +189,9 @@ fn configurar(d: &Datos) -> Result<()> {
     }
     d.de_plantilla("apple/tauri.appstore.conf.json", &app.join("tauri.appstore.conf.json"), &[])?;
     let correo = d.o("correo", "pendiente@example.invalid");
-    d.de_plantilla("linux/cambios", &app.join("linux/cambios"), &[("PAQUETE", heck::ToKebabCase::to_kebab_case(nombre.as_str())), ("CORREO", correo), ("FECHA_RFC", fecha_rfc(&d.de("fecha")))])?;
+    d.de_plantilla("linux/cambios", &app.join("linux/cambios"), &[("PAQUETE", PROGRAMA.into()), ("CORREO", correo), ("FECHA_RFC", fecha_rfc(&d.de("fecha")))])?;
     d.de_plantilla("linux/metainfo.xml", &app.join("linux/metainfo.xml"), &[])?;
-    d.de_plantilla("linux/app.desktop", &app.join("linux/lectorpdf.desktop"), &[("ICONO", "lectorpdf".into())])?;
+    d.de_plantilla("linux/app.desktop", &app.join("linux/pdflamingo.desktop"), &[("ICONO", PROGRAMA.into())])?;
     Ok(())
 }
 
@@ -251,17 +252,17 @@ fn comprobar(solo: Option<&str>) -> Result<()> {
     let version = env!("CARGO_PKG_VERSION");
 
     let mut l = comun();
-    l.extend([privacidad(), hay("microsoft.identidad", "Identidad del producto"), hay("microsoft.publicador", "Publicador"), hay("microsoft.nombre_publicador", "Nombre del publicador"), (!version.starts_with('0'), format!("Versión {version}.0 (no puede empezar por 0)")), textos("microsoft"), foto("microsoft", 1, 10, &|w, h| w >= 1366 && h >= 768, "PNG de 1366 × 768 o más"), existe(salida(&format!("microsoft/LectorPDF_{version}.0_x64.msix")), "Paquete")]);
+    l.extend([privacidad(), hay("microsoft.identidad", "Identidad del producto"), hay("microsoft.publicador", "Publicador"), hay("microsoft.nombre_publicador", "Nombre del publicador"), (!version.starts_with('0'), format!("Versión {version}.0 (no puede empezar por 0)")), textos("microsoft"), foto("microsoft", 1, 10, &|w, h| w >= 1366 && h >= 768, "PNG de 1366 × 768 o más"), existe(salida(&format!("microsoft/PDFlamingo_{version}.0_x64.msix")), "Paquete")]);
     ver("microsoft", l);
     let mut l = comun();
     let clave = raiz().join("app/gen/android/keystore.properties");
-    l.extend([privacidad(), (clave.exists(), "Clave de subida: app/gen/android/keystore.properties".into()), textos("google"), foto("google", 2, 8, &|w, h| w.min(h) >= 320 && w.max(h) <= 3840 && w.max(h) <= 2 * w.min(h), "lados entre 320 y 3840, proporción 2:1 como mucho"), existe(salida("google/icono-512.png"), "Icono"), existe(salida("google/grafico-1024x500.png"), "Gráfico de funciones"), existe(salida("google/LectorPDF.aab"), "Paquete")]);
+    l.extend([privacidad(), (clave.exists(), "Clave de subida: app/gen/android/keystore.properties".into()), textos("google"), foto("google", 2, 8, &|w, h| w.min(h) >= 320 && w.max(h) <= 3840 && w.max(h) <= 2 * w.min(h), "lados entre 320 y 3840, proporción 2:1 como mucho"), existe(salida("google/icono-512.png"), "Icono"), existe(salida("google/grafico-1024x500.png"), "Gráfico de funciones"), existe(salida("google/PDFlamingo.aab"), "Paquete")]);
     ver("google", l);
     let mut l = comun();
     l.extend([privacidad(), hay("web", "Dirección de soporte"), hay("apple.equipo", "Equipo de desarrollo"), textos("apple"), foto("apple-iphone", 1, 10, &|w, h| [(1206, 2622), (1179, 2556), (1290, 2796), (1320, 2868)].contains(&(w.min(h), w.max(h))), "de iPhone de 6,1 a 6,9 pulgadas"), foto("apple-ipad", 1, 10, &|w, h| [(2064, 2752), (2048, 2732)].contains(&(w.min(h), w.max(h))), "de iPad de 13 pulgadas"), foto("apple-mac", 1, 10, &|w, h| [(1280, 800), (1440, 900), (2560, 1600), (2880, 1800)].contains(&(w, h)), "de Mac de 1280 × 800 a 2880 × 1800"), existe(raiz().join("app/gen/apple"), "Proyecto de Xcode (se genera en un Mac)")]);
     ver("apple", l);
     let mut l = comun();
-    l.extend([textos("snap"), existe(salida(&format!("linux/lectorpdf_{version}_amd64.deb")), "Paquete .deb"), existe(salida(&format!("linux/lectorpdf_{version}_amd64.AppImage")), "AppImage"), existe(salida("linux/snap/snapcraft.yaml"), "Receta de Snap")]);
+    l.extend([textos("snap"), existe(salida(&format!("linux/pdflamingo_{version}_amd64.deb")), "Paquete .deb"), existe(salida(&format!("linux/pdflamingo_{version}_amd64.AppImage")), "AppImage"), existe(salida("linux/snap/snapcraft.yaml"), "Receta de Snap")]);
     ver("linux", l);
     println!("\n{}", if faltan == 0 { "No falta nada.".into() } else { format!("Faltan {faltan} puntos.") });
     Ok(())

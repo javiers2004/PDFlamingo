@@ -17,7 +17,7 @@
     <Resource Language="es-ES" />
   </Resources>
   <Applications>
-    <Application Id="App" Executable="lectorpdf.exe" uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
+    <Application Id="App" Executable="pdflamingo.exe" uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
       <uap:VisualElements DisplayName="{{NOMBRE}}" Description="{{RESUMEN}}" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
         <uap:Extension Category="windows.fileTypeAssociation">

@@ -19,8 +19,8 @@ platforms:
 
 apps:
   {{SNAP_NOMBRE}}:
-    command: usr/bin/lectorpdf
-    desktop: usr/share/applications/{{NOMBRE}}.desktop
+    command: usr/bin/pdflamingo
+    desktop: usr/share/applications/pdflamingo.desktop
     extensions: [gnome]
     environment:
       TESSDATA_PREFIX: $SNAP/usr/share/tesseract-ocr/5/tessdata

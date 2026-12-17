@@ -2,7 +2,7 @@
 # Si la pierdes, Google puede cambiarla, pero hay que pedirlo y esperar.
 $ErrorActionPreference = 'Stop'
 $raiz = Resolve-Path "$PSScriptRoot\..\.."
-$destino = Read-Host 'Dónde guardar la clave, fuera del proyecto (por ejemplo C:\Claves\lectorpdf.jks)'
+$destino = Read-Host 'Dónde guardar la clave, fuera del proyecto (por ejemplo C:\Claves\pdflamingo.jks)'
 if (Test-Path $destino) { throw 'Ese archivo ya existe y no lo voy a sobrescribir' }
 $s = Read-Host 'Contraseña de la clave (mínimo 6 caracteres)' -AsSecureString
 $c = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))

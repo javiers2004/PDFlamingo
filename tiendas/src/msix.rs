@@ -7,7 +7,7 @@ use std::{env, fs, process::Command};
 /// makeappx y makepri vienen con el SDK de Windows o con el paquete NuGet Microsoft.Windows.SDK.BuildTools.
 fn herramienta(n: &str) -> Result<PathBuf> {
     let mut bases: Vec<PathBuf> = env::var_os("SDK_WINDOWS").into_iter().map(PathBuf::from).collect();
-    bases.extend(env::var_os("LOCALAPPDATA").map(|d| Path::new(&d).join("LectorPDF-herramientas/sdk-windows/bin")));
+    bases.extend(env::var_os("LOCALAPPDATA").map(|d| Path::new(&d).join("PDFlamingo-herramientas/sdk-windows/bin")));
     bases.extend(env::var_os("ProgramFiles(x86)").map(|d| Path::new(&d).join("Windows Kits/10/bin")));
     for b in bases {
         let mut v: Vec<_> = fs::read_dir(&b).into_iter().flatten().flatten().map(|e| e.path().join("x64").join(n)).filter(|p| p.is_file()).collect();
@@ -31,7 +31,7 @@ pub fn crear(d: &Datos, programa: &Path) -> Result<()> {
         fs::remove_dir_all(&p)?;
     }
     fs::create_dir_all(&p)?;
-    for f in ["lectorpdf.exe", "pdfium.dll", "WebView2Loader.dll"] {
+    for f in ["pdflamingo.exe", "pdfium.dll", "WebView2Loader.dll"] {
         let o = Some(programa.join(f)).filter(|o| o.is_file()).unwrap_or_else(|| raiz().join("recursos").join(f));
         fs::copy(&o, p.join(f)).with_context(|| format!("Falta {f} en {}", programa.display()))?;
     }
@@ -58,7 +58,7 @@ pub fn crear(d: &Datos, programa: &Path) -> Result<()> {
     }
     lanzar(Command::new(&pri).args(["new", "/o", "/pr"]).arg(&p).arg("/cf").arg(&conf).arg("/mn").arg(&m).arg("/of").arg(p.join("resources.pri")))?;
     fs::remove_file(conf)?;
-    let s = salida(&format!("microsoft/LectorPDF_{}.0_x64.msix", env!("CARGO_PKG_VERSION")));
+    let s = salida(&format!("microsoft/PDFlamingo_{}.0_x64.msix", env!("CARGO_PKG_VERSION")));
     lanzar(Command::new(herramienta("makeappx.exe")?).args(["pack", "/o", "/d"]).arg(&p).arg("/p").arg(&s))?;
     println!("{} ({:.1} MB)", s.strip_prefix(raiz())?.display(), fs::metadata(&s)?.len() as f64 / 1048576.0);
     if d.de("microsoft.identidad").is_empty() {

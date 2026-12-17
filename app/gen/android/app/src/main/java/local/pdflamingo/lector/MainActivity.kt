@@ -1,5 +1,5 @@
 // Generado desde tiendas/plantillas/android. No lo cambies aquí: «cargo run -p tiendas -- aplicar» lo sobrescribe.
-package local.lectorpdf.lector
+package local.pdflamingo.lector
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -90,7 +90,7 @@ class MainActivity : TauriActivity() {
             val datos = ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, f.name)
                 put(MediaStore.Downloads.MIME_TYPE, mime)
-                put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/PDFiera")
+                put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/PDFlamingo")
                 put(MediaStore.Downloads.IS_PENDING, 1)
             }
             val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, datos)!!

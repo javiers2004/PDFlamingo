@@ -17,6 +17,7 @@ use std::collections::{BTreeSet, HashMap};
 use std::path::{Component, Path, PathBuf};
 
 /// Clave del catálogo donde se guardan los elementos para poder seguir editándolos.
+// Es el primer nombre que tuvo el programa. No se cambia: los PDF ya editados dejarían de reconocerse.
 pub const GUARDADO: &[u8] = b"LectorPDF";
 /// Marca de los flujos de contenido que dibujó el editor.
 pub const CAPA: &[u8] = b"LPdfCapa";

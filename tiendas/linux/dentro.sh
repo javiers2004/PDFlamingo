@@ -11,16 +11,16 @@ cp "recursos/pdfium/linux/$PDFIUM/libpdfium.so" app/linux/libpdfium.so
 # En una carpeta de Windows los permisos no son los de Linux, y acabarían dentro de los paquetes.
 find . -type f -exec chmod 644 {} +
 find . -type d -exec chmod 755 {} +
-cargo build --release -p lectorpdf-cli
+cargo build --release -p pdflamingo-cli
 (cd app && cargo tauri build)
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 mkdir -p /salida/linux
 arq=$(dpkg --print-architecture)
-cp "$CARGO_TARGET_DIR"/release/bundle/deb/*_"$arq".deb "/salida/linux/lectorpdf_${version}_$arq.deb"
-cp "$CARGO_TARGET_DIR"/release/bundle/appimage/*.AppImage "/salida/linux/lectorpdf_${version}_$arq.AppImage"
-cp "$CARGO_TARGET_DIR/release/lectorpdf-cli" /salida/linux/
+cp "$CARGO_TARGET_DIR"/release/bundle/deb/*_"$arq".deb "/salida/linux/pdflamingo_${version}_$arq.deb"
+cp "$CARGO_TARGET_DIR"/release/bundle/appimage/*.AppImage "/salida/linux/pdflamingo_${version}_$arq.AppImage"
+cp "$CARGO_TARGET_DIR/release/pdflamingo-cli" /salida/linux/
 chown -R "$DUENO" /salida/linux
-desktop-file-validate app/linux/lectorpdf.desktop
+desktop-file-validate app/linux/pdflamingo.desktop
 appstreamcli validate --no-net app/linux/metainfo.xml || true
-lintian --no-tag-display-limit "/salida/linux/lectorpdf_${version}_$arq.deb" || true
+lintian --no-tag-display-limit "/salida/linux/pdflamingo_${version}_$arq.deb" || true
 ls -la /salida/linux

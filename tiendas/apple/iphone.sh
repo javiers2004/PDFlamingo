@@ -10,7 +10,7 @@ export APPLE_DEVELOPMENT_TEAM="${APPLE_DEVELOPMENT_TEAM:-$(sed -n 's/^equipo = "
 [ -d app/gen/apple ] || (cd app && cargo tauri ios init)
 # Los iconos y la declaración de privacidad entran en el proyecto de Xcode.
 cargo run -q -p tiendas -- aplicar
-cp app/apple/PrivacyInfo.xcprivacy app/gen/apple/lectorpdf_iOS/
+cp app/apple/PrivacyInfo.xcprivacy app/gen/apple/pdflamingo_iOS/
 (cd app/gen/apple && xcodegen generate)
 if [ "${1:-}" = simulador ]; then cd app && exec cargo tauri ios dev; fi
 (cd app && cargo tauri ios build --export-method app-store-connect)

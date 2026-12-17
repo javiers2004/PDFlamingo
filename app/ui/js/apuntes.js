@@ -376,13 +376,13 @@ export function editar(S) {
   const copiar = e => {
     if (escribiendo(e) || !ed.sel || ed.sel.tipo === 'marcatexto') return;
     e.preventDefault();
-    e.clipboardData.setData('application/x-lectorpdf', JSON.stringify(ed.sel));
+    e.clipboardData.setData('application/x-pdflamingo', JSON.stringify(ed.sel));
     if (ed.sel.tipo === 'texto') e.clipboardData.setData('text/plain', ed.sel.texto);
     if (e.type === 'cut') ed.quitar(ed.sel);
   };
   const pegar = segura(async e => {
     if (escribiendo(e)) return;
-    const p = e.clipboardData, propio = p.getData('application/x-lectorpdf'), im = [...p.files].find(f => f.type.startsWith('image/')), t = p.getData('text/plain').trim();
+    const p = e.clipboardData, propio = p.getData('application/x-pdflamingo'), im = [...p.files].find(f => f.type.startsWith('image/')), t = p.getData('text/plain').trim();
     if (!propio && !im && !t) return;
     e.preventDefault();
     if (propio) {

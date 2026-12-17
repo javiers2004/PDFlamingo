@@ -9,9 +9,9 @@
   <description>
     <p>{{PRESENTACION}}</p>
   </description>
-  <launchable type="desktop-id">{{NOMBRE}}.desktop</launchable>
+  <launchable type="desktop-id">pdflamingo.desktop</launchable>
   <categories><category>Office</category></categories>
-  <provides><binary>lectorpdf</binary></provides>
+  <provides><binary>pdflamingo</binary></provides>
   <content_rating type="oars-1.1" />
   <releases><release version="{{VERSION}}" date="{{FECHA}}" /></releases>
 </component>

@@ -15,10 +15,10 @@ val firma = propiedades(rootProject.file("keystore.properties"))
 
 android {
     compileSdk = 37
-    namespace = "local.lectorpdf.lector"
+    namespace = "local.pdflamingo.lector"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "local.lectorpdf.lector"
+        applicationId = "local.pdflamingo.lector"
         minSdk = 29
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

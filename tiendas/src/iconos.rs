@@ -1,4 +1,4 @@
-//! Todos los iconos salen de `icono.svg`.
+//! Todos los iconos salen de `icono.svg`. Los más pequeños, de `icono-mini.svg`, con menos detalle.
 use crate::{escribir, raiz, salida};
 use anyhow::{Context, Result};
 use image::{ExtendedColorType, ImageEncoder};
@@ -24,13 +24,18 @@ fn pintar(svg: &str, w: u32, h: u32) -> Result<tiny_skia::Pixmap> {
 }
 
 /// Contenido del icono, sin la etiqueta svg que lo envuelve.
-fn dibujo() -> Result<String> {
-    let s = fs::read_to_string(raiz().join("tiendas/icono.svg"))?;
-    Ok(s[s.find('>').context("icono.svg")? + 1..s.rfind("</svg>").context("icono.svg")?].to_string())
+fn dibujo(mini: bool) -> Result<String> {
+    let n = if mini { "icono-mini.svg" } else { "icono.svg" };
+    let s = fs::read_to_string(raiz().join("tiendas").join(n))?;
+    Ok(s[s.find('>').context(n)? + 1..s.rfind("</svg>").context(n)?].to_string())
 }
 
 pub fn png(lado: u32, f: Forma) -> Result<Vec<u8>> {
-    let d = dibujo()?;
+    dibujar(lado, f, lado <= 32)
+}
+
+fn dibujar(lado: u32, f: Forma, mini: bool) -> Result<Vec<u8>> {
+    let d = dibujo(mini)?;
     let svg = match f {
         Forma::Escritorio => format!(r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><clipPath id="c"><rect x="17" y="17" width="74" height="74" rx="16"/></clipPath><g clip-path="url(#c)">{d}</g></svg>"#),
         Forma::Lleno => format!(r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 80 80">{d}</svg>"#),
@@ -51,9 +56,9 @@ fn sin_alfa(m: &tiny_skia::Pixmap) -> Result<Vec<u8>> {
 
 /// Gráfico de cabecera de Google Play.
 fn cabecera() -> Result<Vec<u8>> {
-    let d = dibujo()?;
+    let d = dibujo(false)?;
     let svg = format!(
-        r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500"><rect width="1024" height="500" fill="#c22f27"/><g transform="translate(40 28) scale(4.1)">{d}</g>
+        r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500"><rect width="1024" height="500" fill="#d42f66"/><g transform="translate(40 28) scale(4.1)">{d}</g>
 <g font-family="Carlito" fill="#fff"><text x="500" y="222" font-size="76" font-weight="700">Apuntes, firma</text><text x="500" y="302" font-size="76" font-weight="700">y PDF</text><text x="500" y="362" font-size="32">Sin cuentas. Sin subir tus archivos.</text></g></svg>"##
     );
     sin_alfa(&pintar(&svg, 1024, 500)?)
@@ -80,7 +85,7 @@ pub fn todo() -> Result<()> {
     icns.extend((c.len() as u32 + 8).to_be_bytes());
     icns.extend(c);
     escribir(&i.join("icon.icns"), icns)?;
-    escribir(&raiz().join("app/ui/icono.png"), png(64, Forma::Escritorio)?)?;
+    escribir(&raiz().join("app/ui/icono.png"), dibujar(64, Forma::Escritorio, true)?)?;
     escribir(&salida("google/icono-512.png"), png(512, Forma::Lleno)?)?;
     escribir(&salida("google/grafico-1024x500.png"), cabecera()?)?;
     escribir(&salida("microsoft/logotipo-300.png"), png(300, Forma::Escritorio)?)?;

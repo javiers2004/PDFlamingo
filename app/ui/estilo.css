@@ -1,8 +1,8 @@
-/* LectorPDF. Una sola tinta de marca (el rojo del icono); cada categoría solo tiñe su icono. */
+/* PDFlamingo. Una sola tinta de marca (el rosa del icono); cada categoría solo tiñe su icono. */
 :root {
   color-scheme: light dark;
   --papel: #fff; --mesa: #eef0f3; --fondo: #f6f7f9; --tinta: #1b1f26; --suave: #5b6472; --raya: #d9dde3; --hover: #eceff3;
-  --marca: #c22f27; --marca-osc: #a3241d; --sobre-marca: #fff; --marca-suave: #fbeceb; --aviso: #fff6dc; --aviso-raya: #ecd9a0; --bien: #24763f; --mal: #b3211c;
+  --marca: #cf2b61; --marca-osc: #ad1f4e; --sobre-marca: #fff; --marca-suave: #fef2f6; --aviso: #fff6dc; --aviso-raya: #ecd9a0; --bien: #24763f; --mal: #b3211c;
   --sombra: 0 1px 2px rgb(20 28 40 / .12), 0 4px 14px rgb(20 28 40 / .08);
   --c-organizar: #c22f27; --c-optimizar: #24763f; --c-a_pdf: #a3620a; --c-desde_pdf: #1f63b0; --c-editar: #7441b0; --c-seguridad: #17697a; --c-estudio: #ac2f74;
   font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -10,7 +10,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --papel: #23272e; --mesa: #15181c; --fondo: #1b1e23; --tinta: #e8ebef; --suave: #a1aab7; --raya: #3a404a; --hover: #2e333c;
-    --marca: #e0564d; --marca-osc: #ec6c63; --sobre-marca: #1c0706; --marca-suave: #3b2322; --aviso: #3a3220; --aviso-raya: #5e5030; --bien: #6cc58a; --mal: #ff8d85;
+    --marca: #f06a96; --marca-osc: #f58aad; --sobre-marca: #21060f; --marca-suave: #3d222d; --aviso: #3a3220; --aviso-raya: #5e5030; --bien: #6cc58a; --mal: #ff8d85;
     --sombra: 0 1px 2px rgb(0 0 0 / .5), 0 4px 14px rgb(0 0 0 / .35);
     --c-organizar: #f0776e; --c-optimizar: #6cc58a; --c-a_pdf: #e5a84b; --c-desde_pdf: #72aef0; --c-editar: #b48cea; --c-seguridad: #5fbccd; --c-estudio: #ee82b8;
   }

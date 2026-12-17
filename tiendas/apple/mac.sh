@@ -13,5 +13,5 @@ destino=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,
 app=$(ls -d "$destino"/universal-apple-darwin/release/bundle/macos/*.app | head -1)
 codesign --verify --deep --strict --verbose=2 "$app"
 mkdir -p tiendas/salida/apple
-xcrun productbuild --sign "$INSTALADOR" --component "$app" /Applications tiendas/salida/apple/LectorPDF.pkg
-echo "Listo: tiendas/salida/apple/LectorPDF.pkg. Súbelo con la aplicación Transporter."
+xcrun productbuild --sign "$INSTALADOR" --component "$app" /Applications tiendas/salida/apple/PDFlamingo.pkg
+echo "Listo: tiendas/salida/apple/PDFlamingo.pkg. Súbelo con la aplicación Transporter."

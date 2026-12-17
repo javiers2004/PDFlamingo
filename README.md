@@ -1,10 +1,10 @@
-<p align="center"><img src="app/ui/icono.png" alt="" width="88"></p>
-<h1 align="center">PDFiera</h1>
+<p align="center"><img src="app/icons/128x128@2x.png" alt="" width="112"></p>
+<h1 align="center">PDFlamingo</h1>
 <p align="center">Más de 40 herramientas PDF en una sola aplicación, sin subir tus documentos a ningún sitio.</p>
 
-![Editor de PDFiera con unos apuntes de biología: texto subrayado, una nota adhesiva y una fórmula](tiendas/capturas/microsoft/2-apuntes.png)
+![Editor de PDFlamingo con unos apuntes de biología: texto subrayado, una nota adhesiva y una fórmula](tiendas/capturas/microsoft/2-apuntes.png)
 
-PDFiera reúne lo que suelen ofrecer los servicios web de PDF, pero funciona en tu propio equipo. Está escrita en Rust, no usa inteligencia artificial y no necesita cuenta.
+PDFlamingo reúne lo que suelen ofrecer los servicios web de PDF, pero funciona en tu propio equipo. Está escrita en Rust, no usa inteligencia artificial y no necesita cuenta.
 
 ## Qué hace
 
@@ -42,12 +42,12 @@ Hacen falta [Rust](https://rustup.rs) con `stable-x86_64-pc-windows-gnu` y MinGW
 ```powershell
 cargo build --release
 Copy-Item recursos\pdfium.dll target\release
-.\target\release\lectorpdf.exe
+.\target\release\pdflamingo.exe
 ```
 
 `pdfium.dll` y `WebView2Loader.dll` tienen que estar junto al ejecutable. El segundo lo deja ahí la propia compilación.
 
-Para usarla en otro sitio, copia juntos esos tres archivos en una carpeta. Los ejecutables y las carpetas internas conservan el nombre `lectorpdf`, el primero que tuvo el proyecto.
+Para usarla en otro sitio, copia juntos esos tres archivos en una carpeta.
 
 **Dónde guarda:** en la misma carpeta que el original, sin sobrescribirlo, o en la que elijas en Ajustes. La excepción es el editor: con «Guardar en el mismo archivo» actualiza el PDF abierto. Esa opción viene marcada en los cuadernos y en los PDF que ya se guardaron con el editor.
 
@@ -92,7 +92,7 @@ En los demás sistemas cambian algunas funciones: están en la tabla del final d
 - **Recortar** oculta lo que queda fuera, pero no lo borra. Para eliminar datos, usa Censurar.
 - **Firmar PDF** con varias personas funciona por turnos en el mismo equipo. No envía solicitudes por correo ni SMS.
 - Esa firma es electrónica simple. Para firmar con certificado, usa **Firma digital**.
-- Word se bloquea con algunos PDF. Al convertir uno de esos a Word, PDFiera lo detecta y usa su propio conversor, con un formato más sencillo.
+- Word se bloquea con algunos PDF. Al convertir uno de esos a Word, PDFlamingo lo detecta y usa su propio conversor, con un formato más sencillo.
 - **Validar PDF/A** revisa los requisitos principales de la norma, no todos.
 
 ## Publicarla
@@ -125,7 +125,7 @@ target-dir = "C:/ruta/para/compilar"
 Ejemplo de terminal:
 
 ```
-lectorpdf-cli comprimir C:\salida "{\"nivel\":\"extrema\"}" informe.pdf
+pdflamingo-cli comprimir C:\salida "{\"nivel\":\"extrema\"}" informe.pdf
 ```
 
 ## Licencias de terceros

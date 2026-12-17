@@ -18,19 +18,20 @@
         "recommends": [
           "libreoffice"
         ],
-        "desktopTemplate": "linux/lectorpdf.desktop",
+        "desktopTemplate": "linux/pdflamingo.desktop",
         "files": {
-          "/usr/lib/lectorpdf/libpdfium.so": "linux/libpdfium.so",
-          "/usr/share/metainfo/lectorpdf.metainfo.xml": "linux/metainfo.xml",
-          "/usr/share/doc/pd-fiera/copyright": "ui/legal/licencias.txt"
+          "/usr/lib/pdflamingo/libpdfium.so": "linux/libpdfium.so",
+          "/usr/share/metainfo/pdflamingo.metainfo.xml": "linux/metainfo.xml",
+          "/usr/share/doc/pdflamingo/copyright": "ui/legal/licencias.txt"
         }
       },
       "appimage": {
         "files": {
-          "/usr/lib/lectorpdf/libpdfium.so": "linux/libpdfium.so"
+          "/usr/lib/pdflamingo/libpdfium.so": "linux/libpdfium.so"
         }
       }
     },
     "publisher": "Pendiente <pendiente@example.invalid>"
-  }
+  },
+  "productName": "pdflamingo"
 }

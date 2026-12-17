@@ -283,7 +283,7 @@ pub fn cuadro_error(texto: &str) {
 pub fn limpiar_temporales() {
     for e in std::fs::read_dir(std::env::temp_dir()).into_iter().flatten().flatten() {
         let n = e.file_name().to_string_lossy().into_owned();
-        let Some(pid) = n.strip_prefix("lectorpdf-").and_then(|r| r.split('-').next()?.parse::<u32>().ok()) else { continue };
+        let Some(pid) = n.strip_prefix("pdflamingo-").and_then(|r| r.split('-').next()?.parse::<u32>().ok()) else { continue };
         if !vivo(pid) {
             let _ = std::fs::remove_dir_all(e.path());
         }

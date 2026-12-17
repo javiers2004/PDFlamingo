@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=PDFiera
+Name=PDFlamingo
 Comment=Apuntes, firma y herramientas para PDF, sin conexión
-Exec=lectorpdf %F
-Icon=lectorpdf
+Exec=pdflamingo %F
+Icon=pdflamingo
 Terminal=false
 Categories=Office;Viewer;
 MimeType=application/pdf;
 Keywords=PDF;apuntes;firma;OCR;unir;dividir;
-StartupWMClass=lectorpdf
+StartupWMClass=pdflamingo

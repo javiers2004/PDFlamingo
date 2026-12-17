@@ -2764,27 +2764,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7a79a3332a6609480d7d0c9eab957bca6b455b91bb84e66d19f5ff66294b85b8"
 
 [[package]]
-name = "lectorpdf"
-version = "1.0.0"
-dependencies = [
- "anyhow",
- "motor",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-opener",
-]
-
-[[package]]
-name = "lectorpdf-cli"
-version = "1.0.0"
-dependencies = [
- "motor",
- "serde_json",
-]
-
-[[package]]
 name = "libappindicator"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3819,6 +3798,27 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
+]
+
+[[package]]
+name = "pdflamingo"
+version = "1.0.0"
+dependencies = [
+ "anyhow",
+ "motor",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-opener",
+]
+
+[[package]]
+name = "pdflamingo-cli"
+version = "1.0.0"
+dependencies = [
+ "motor",
+ "serde_json",
 ]
 
 [[package]]
@@ -5655,7 +5655,6 @@ name = "tiendas"
 version = "1.0.0"
 dependencies = [
  "anyhow",
- "heck",
  "image",
  "resvg",
  "serde_json",

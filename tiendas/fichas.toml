@@ -56,7 +56,7 @@ fulltrust = "La aplicación es un programa de escritorio Win32 (Rust y WebView2)
 pruebas = "No hace falta cuenta. Abra cualquier PDF con «Editar PDF» para probar el editor. Las conversiones de Word, Excel y PowerPoint solo aparecen disponibles si Microsoft Office o LibreOffice están instalados. El micrófono solo se usa al pulsar «Grabar» dentro del editor."
 
 [google]
-titulo = "{NOMBRE}: apuntes y firma PDF"
+titulo = "{NOMBRE}: apuntes y firma"
 corta = "Apuntes, firma y herramientas para PDF. Sin cuentas y sin subir tus archivos."
 despues = "EN TU TELÉFONO\n• Escanea hojas con la cámara y conviértelas a PDF\n• Abre los PDF que te envían y comparte el resultado\n• Los archivos se guardan en Descargas\n\nEl reconocimiento de texto y la conversión desde Word, Excel o PowerPoint no están disponibles en la versión para Android."
 

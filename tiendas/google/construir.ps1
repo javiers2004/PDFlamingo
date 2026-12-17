@@ -1,8 +1,8 @@
-﻿# Construye el paquete para Google Play: tiendas\salida\google\LectorPDF.aab
+﻿# Construye el paquete para Google Play: tiendas\salida\google\PDFlamingo.aab
 # Necesita JDK 21, el SDK de Android con el NDK 29 y los destinos de Rust (ver tiendas\LEEME.md).
 $ErrorActionPreference = 'Stop'
 $raiz = Resolve-Path "$PSScriptRoot\..\.."
-$h = "$env:LOCALAPPDATA\LectorPDF-herramientas"
+$h = "$env:LOCALAPPDATA\PDFlamingo-herramientas"
 if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = "$h\android" }
 if (-not $env:NDK_HOME) { $env:NDK_HOME = (Get-ChildItem "$env:ANDROID_HOME\ndk" -Directory | Sort-Object Name | Select-Object -Last 1).FullName }
 if (-not $env:JAVA_HOME) { $env:JAVA_HOME = (Get-ChildItem 'C:\Program Files\Java', 'C:\Program Files\Eclipse Adoptium' -Directory -Filter 'jdk*' -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
@@ -24,5 +24,5 @@ $e = $LASTEXITCODE
 Set-Location ..
 if ($e) { throw 'La construcción ha fallado' }
 New-Item -ItemType Directory -Force tiendas\salida\google | Out-Null
-Copy-Item app\gen\android\app\build\outputs\bundle\universalRelease\app-universal-release.aab tiendas\salida\google\LectorPDF.aab -Force
-Get-Item tiendas\salida\google\LectorPDF.aab | Select-Object Name, Length
+Copy-Item app\gen\android\app\build\outputs\bundle\universalRelease\app-universal-release.aab tiendas\salida\google\PDFlamingo.aab -Force
+Get-Item tiendas\salida\google\PDFlamingo.aab | Select-Object Name, Length

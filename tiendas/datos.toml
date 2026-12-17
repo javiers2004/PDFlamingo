@@ -3,9 +3,9 @@
 #   cargo run -p tiendas -- comprobar     (dice qué falta en cada tienda)
 
 # Nombre público. Microsoft, Apple y Snap no admiten dos aplicaciones con el mismo: reserva el tuyo antes de publicar.
-nombre = "PDFiera"
-# Identificador único, como un dominio al revés: "es.tudominio.lectorpdf". NO se puede cambiar después de publicar.
-identificador = "local.lectorpdf.lector"
+nombre = "PDFlamingo"
+# Identificador único, como un dominio al revés: "es.tudominio.pdflamingo". NO se puede cambiar después de publicar.
+identificador = "local.pdflamingo.lector"
 # Quién publica: tu nombre o el de tu empresa, tal como figure en tus cuentas de desarrollador.
 editor = ""
 # Correo de atención. Es público: aparece en la política de privacidad y en las fichas.
@@ -27,4 +27,4 @@ nombre_publicador = ""  # Package/Properties/PublisherDisplayName
 equipo = ""             # Team ID, 10 caracteres
 
 [snap]
-nombre = "pdfiera"      # nombre registrado en snapcraft.io
+nombre = "pdflamingo"      # nombre registrado en snapcraft.io

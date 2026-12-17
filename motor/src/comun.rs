@@ -369,7 +369,7 @@ pub fn sub_dic<'a>(doc: &'a mut Document, padre: ObjectId, clave: &[u8]) -> Resu
 pub struct Temporal(pub PathBuf);
 impl Temporal {
     pub fn nueva() -> Result<Temporal> {
-        let p = std::env::temp_dir().join(format!("lectorpdf-{}-{:016x}", std::process::id(), rand::random::<u64>()));
+        let p = std::env::temp_dir().join(format!("pdflamingo-{}-{:016x}", std::process::id(), rand::random::<u64>()));
         std::fs::create_dir_all(&p)?;
         Ok(Temporal(p))
     }

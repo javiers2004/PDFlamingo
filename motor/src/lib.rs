@@ -1,4 +1,4 @@
-//! Motor de LectorPDF: cada herramienta recibe archivos y opciones en JSON y deja el resultado en una carpeta.
+//! Motor de PDFlamingo: cada herramienta recibe archivos y opciones en JSON y deja el resultado en una carpeta.
 pub mod a_pdf;
 pub mod apuntes;
 pub mod comun;

@@ -1,4 +1,4 @@
-# Publicar PDFiera en las tiendas
+# Publicar PDFlamingo en las tiendas
 
 Todo sale de dos archivos: [datos.toml](datos.toml) (nombre, identificador, tus datos) y [fichas.toml](fichas.toml) (textos). Una herramienta los lleva a cada proyecto y otra orden dice qué falta:
 
@@ -18,13 +18,13 @@ cargo run -p tiendas -- comprobar google      (solo una: microsoft, google, appl
 
 ## 1. Antes de nada
 
-1. **Reserva el nombre.** Las tiendas no admiten dos aplicaciones con el mismo. El 17 de diciembre de 2026 no encontré otro «PDFiera» en el App Store de España ni en GitHub, pero no miré los registros de marcas: búscalo en la OEPM y la EUIPO antes de publicar.
-2. **Elige el identificador**, por ejemplo `es.tudominio.lectorpdf`. Después de publicar no se puede cambiar.
+1. **Reserva el nombre.** Las tiendas no admiten dos aplicaciones con el mismo. El 17 de diciembre de 2026 no encontré otro «PDFlamingo» en el App Store de España ni en GitHub, pero no miré los registros de marcas: búscalo en la OEPM y la EUIPO antes de publicar.
+2. **Elige el identificador**, por ejemplo `es.tudominio.pdflamingo`. Después de publicar no se puede cambiar.
 3. **Rellena `datos.toml`**: quién publica y un correo de atención. Los dos serán públicos.
 4. Ejecuta `aplicar`. Si has cambiado el identificador, borra antes la carpeta `app/gen/android`: el guion de Google la vuelve a crear.
 5. **Publica la política de privacidad.** Sube `tiendas/salida/web/privacidad.html` a una web tuya que funcione por https, escribe la dirección en `privacidad` y lee el texto entero: lo firmas tú.
 
-Las capturas de Google todavía llevan el nombre anterior, LectorPDF: hay que repetirlas. Los paquetes de `salida/` también son anteriores al cambio: vuelve a construirlos. Si cambias otra vez el nombre, repite todas las capturas.
+Las capturas de `capturas/` llevan el nombre y el icono. Si cambias alguno, hay que repetirlas. El icono se dibuja en `icono.svg`; el de 32 píxeles o menos, en `icono-mini.svg`, y el de Android, en `plantillas/android/app/src/main/res/drawable`.
 
 Cada vez que publiques una versión nueva, sube el número en `Cargo.toml` (`version = "1.0.1"`) y repite `aplicar`.
 
@@ -48,7 +48,7 @@ En el formulario:
 1. Crea la cuenta en Play Console. Con una cuenta personal nueva, Google exige una prueba cerrada con 12 personas durante 14 días seguidos antes de publicar.
 2. Crea tu clave de subida: `tiendas\google\clave.ps1`. Guarda una copia del archivo y de la contraseña fuera del equipo.
 3. `powershell -ExecutionPolicy Bypass -File tiendas\google\construir.ps1`
-4. Sube `salida/google/LectorPDF.aab`. La primera vez tiene que ser a mano.
+4. Sube `salida/google/PDFlamingo.aab`. La primera vez tiene que ser a mano.
 
 El `.aab` que hay ahora está **sin firmar** a propósito: la clave tiene que ser tuya.
 
@@ -67,7 +67,7 @@ En Windows, desde WSL con Docker: `bash tiendas/linux/construir.sh`. Deja en `sa
 
 **Snap Store**, en un Linux con snapcraft:
 
-1. `cargo run -p tiendas -- snap lectorpdf_1.0.0_amd64.deb`
+1. `cargo run -p tiendas -- snap pdflamingo_1.0.0_amd64.deb`
 2. `bash tiendas/linux/snap.sh`. Al terminar muestra las órdenes para probarlo y subirlo.
 
 El micrófono no se concede solo: hay que pedir la conexión automática en el foro de Snapcraft o avisar de la orden que aparece en la descripción.
